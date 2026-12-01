@@ -110,7 +110,7 @@ h3{font-size:16px;font-weight:600;font-stretch:110%;text-transform:uppercase;let
 @keyframes sweep{0%{left:0;opacity:0}8%{opacity:.8}92%{opacity:.8}100%{left:100%;opacity:0}}
 
 /* ---------- index ---------- */
-.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .index a{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;text-decoration:none;border-right:1px solid var(--line-dim);transition:background .2s}
 .index a:last-child{border-right:0}
 .index a:hover{background:var(--bp-deep)}
@@ -217,6 +217,18 @@ ul.clean li::marker{content:"— ";color:var(--line-dim)}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
 .skills > div{border-top:1.5px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.5}
 .xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.team{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.team div{border:1.5px solid var(--line-dim);padding:10px 8px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--line-dim);text-align:center;line-height:1.3}
+.team div.me{border-color:var(--red);color:var(--red)}
+.team div.m{border-color:var(--line);color:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13.5px;color:var(--line-dim)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border:1.5px solid var(--line-dim);vertical-align:-1px}
+.legend .lm::before{border-color:var(--line)}.legend .lme::before{border-color:var(--red)}
+.roles{margin-top:30px;border-top:1.5px solid var(--line)}
+.role{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line-dim)}
+.role .when{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--line);padding-top:2px}
+.role .org{color:var(--line-dim);font-size:14.5px;margin:2px 0 10px}
+.role ul.clean{font-size:15px;max-width:78ch}
 .xp > div{border:1.5px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
 
 /* ---------- title block footer ---------- */
@@ -245,6 +257,8 @@ main,header,footer{position:relative;z-index:2}
   .index a{border-right:0;border-bottom:1px solid var(--line-dim)}
   .index a:last-child{border-bottom:0}
   .cols,.grid2,.xp,.callouts{grid-template-columns:1fr}
+  .role{grid-template-columns:1fr;gap:4px}
+  .team{grid-template-columns:repeat(4,minmax(0,1fr))}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
   .zy{display:none}
@@ -284,8 +298,10 @@ main,header,footer{position:relative;z-index:2}
         <li><a href="#smart-glove">01 Glove</a></li>
         <li><a href="#gearbox">02 Gearbox</a></li>
         <li><a href="#hydroponics">03 Hydroponics</a></li>
+        <li><a href="#uganda">04 Uganda</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="Kishan_Rajoria_CV.pdf" target="_blank" rel="noopener">CV ↓</a></li>
       </ul>
     </nav>
   </div>
@@ -295,7 +311,7 @@ main,header,footer{position:relative;z-index:2}
 
   <!-- SHEET 1 · HERO -->
   <section class="sheet" aria-label="Introduction" style="margin-top:64px">
-    <div class="sheetno">SHEET 1 OF 5</div>
+    <div class="sheetno">SHEET 1 OF 6</div>
     <div class="zx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
     <div class="zy" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
     <div class="scan" aria-hidden="true"></div>
@@ -306,7 +322,7 @@ main,header,footer{position:relative;z-index:2}
         <p class="lede">I take problems from hand calculations, through CAD and simulation, to a physical prototype, then test it against the prediction.</p>
         <div class="cta">
           <a class="btn red" href="#smart-glove">View the projects</a>
-          <a class="btn" href="#contact">Contact</a>
+          <a class="btn" href="Kishan_Rajoria_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
         </div>
       </div>
       <svg class="hero-svg" viewBox="0 0 560 500" role="img" aria-label="Line drawing of the lightweight output gear from project 02: outside diameter 80.22 mm, bore 35 mm H7, with eight lightening pockets">
@@ -344,12 +360,13 @@ main,header,footer{position:relative;z-index:2}
       <a href="#smart-glove"><span class="n">01</span><span class="t">Smart Glove for home hand rehabilitation</span><span class="r">Final-year individual project. Accurate 0–60° finger tracking and live 3D wrist motion.</span></a>
       <a href="#gearbox"><span class="n">02</span><span class="t">Lightweight gearbox for an electric race car</span><span class="r">Group project. Seven FEA iterations, then the model checked against a physical test.</span></a>
       <a href="#hydroponics"><span class="n">03</span><span class="t">Modular indoor hydroponic system</span><span class="r">Group project. DFMA cut parts from 29 to 13 and assembly time by 62%.</span></a>
+      <a href="#uganda"><span class="n">04</span><span class="t">Community IT centre, Uganda</span><span class="r">Multidisciplinary project. I led ventilation and cooling design in a seven-person, four-discipline team.</span></a>
     </div>
   </section>
 
   <!-- SHEET 2 · SMART GLOVE -->
   <section class="sheet" id="smart-glove" aria-labelledby="h-glove" style="scroll-margin-top:90px">
-    <div class="sheetno">SHEET 2 OF 5</div>
+    <div class="sheetno">SHEET 2 OF 6</div>
     <div class="zx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
     <div class="zy" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
     <div class="p-top">
@@ -475,7 +492,7 @@ main,header,footer{position:relative;z-index:2}
 
   <!-- SHEET 3 · GEARBOX -->
   <section class="sheet" id="gearbox" aria-labelledby="h-gear" style="scroll-margin-top:90px">
-    <div class="sheetno">SHEET 3 OF 5</div>
+    <div class="sheetno">SHEET 3 OF 6</div>
     <div class="zx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
     <div class="zy" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
     <div class="p-top">
@@ -486,7 +503,7 @@ main,header,footer{position:relative;z-index:2}
       <div class="p-num" aria-hidden="true">02</div>
     </div>
     <div class="meta">
-      <div><span class="label">My role</span>Hand calculations before FEA; iterative CAD/FEA refinement for higher loads</div>
+      <div><span class="label">My role</span>Gear and shaft sizing calculations; CAD changes between FEA runs</div>
       <div><span class="label">When</span>2024 – 25</div>
       <div><span class="label">Tools</span>SolidWorks, ANSYS, Excel</div>
       <div><span class="label">Limit</span>300 MPa allowable stress</div>
@@ -499,7 +516,8 @@ main,header,footer{position:relative;z-index:2}
         <h3 style="margin-top:14px">How we approached it</h3>
         <p>Size every component by hand, model it in SolidWorks, then use ANSYS static structural analysis and topology optimisation to remove material where stress was low, checking each change against the limit.</p>
         <h3 style="margin-top:14px">My contribution</h3>
-        <p>I helped work through the theory calculations that sized the components before the CAD model went into FEA. I then helped with the iterative design changes, refining the model through repeated FEA runs so it could carry a larger load.</p>
+        <p>I worked through the theory calculations that sized the gears and shafts before the design went into FEA. I iterated gear geometry combinations (module 2 mm, 22 to 27 teeth) until the face width criterion passed, giving a 4:1 reduction from 6 000 to 1 500 rpm and a final shaft diameter of 30 mm. Between FEA runs I made the CAD changes that let the design carry a larger load.</p>
+        <p style="color:var(--line-dim);font-size:14px">Team credit: the FEA modelling, topology optimisation, manufacturing drawing and physical test were shared across the team of six.</p>
       </div>
       <div class="calc">
         <span class="label">Hand calculations · Excel model</span>
@@ -555,7 +573,7 @@ main,header,footer{position:relative;z-index:2}
 
     <figure style="margin-top:32px">
       <div class="whiteprint"><img src="gear_drawing.jpg" alt="A2 SolidWorks drawing of the gear, flange, shaft and collars with sections, fits and geometric tolerances, plus an isometric view of the assembly"></div>
-      <figcaption><span class="mono">FIG 2.4</span>Final A2 manufacturing drawing, shown as a whiteprint: H7/H8 fits, s6 shaft interference, 0.01 mm concentricity and perpendicularity controls, ground gear teeth.</figcaption>
+      <figcaption><span class="mono">FIG 2.4</span>Final A2 manufacturing drawing, shown as a whiteprint: H7/H8 fits, s6 shaft interference, 0.01 mm concentricity and perpendicularity controls, ground gear teeth. <a href="Gearbox_A2_Drawing.pdf" target="_blank" rel="noopener">Open the full drawing (PDF)</a></figcaption>
     </figure>
 
     <div style="margin-top:40px">
@@ -566,9 +584,9 @@ main,header,footer{position:relative;z-index:2}
           <figcaption><span class="mono">FIG 2.5</span>Test rig: shaft held in bushings, flange fixed, load applied to the gear teeth.</figcaption>
         </figure>
         <div style="display:flex;flex-direction:column;gap:18px">
-          <p>The gear, shaft and flange were SLS-printed in PA2200 nylon. Test loads were scaled from steel by the ratio of tensile strengths (45/600 MPa) and the same case was run in ANSYS. The rig's 10 mm travel limit stopped the test at 334 N, so ten load points from the test were re-run in ANSYS for a direct comparison.</p>
-          <div class="bars wait" role="img" aria-label="Compliance: FEA 6.02 mm per kN, test 14.82 mm per kN. Deflection at 334 N: FEA 2.0 mm, test 10.0 mm.">
-            <span class="label">Compliance, mm/kN</span>
+          <p>The gear, shaft and flange were SLS-printed in PA2200 nylon. Test loads were scaled from steel by the ratio of tensile strengths (45/600 MPa) and the same case was run in ANSYS. The rig's 10 mm travel limit stopped the test at 334 N, so ten load points from the test were re-run in ANSYS for a direct comparison. The part settled non-linearly up to about 150 N, then deflected linearly.</p>
+          <div class="bars wait" role="img" aria-label="Load-deflection slope in the linear region: FEA 6.02 mm per kN, test 14.82 mm per kN. Deflection at 334 N: FEA 2.0 mm, test 10.0 mm.">
+            <span class="label">Load–deflection slope (linear region), mm/kN</span>
             <div class="bar-r"><span>FEA</span><div class="track"><div class="fill" style="--w:33%"></div><span class="val">6.02</span></div></div>
             <div class="bar-r"><span>Test</span><div class="track"><div class="fill hi" style="--w:80%"></div><span class="val">14.82</span></div></div>
             <span class="label" style="margin-top:6px">Deflection at 334 N, mm</span>
@@ -580,7 +598,7 @@ main,header,footer{position:relative;z-index:2}
     </div>
 
     <div class="stats" style="grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:start">
-      <div class="stat red"><span class="v">2.46×</span><span class="d">more deflection than the model predicted</span></div>
+      <div class="stat red"><span class="v">2.46×</span><span class="d">steeper load–deflection slope than predicted (14.82 vs 6.02 mm/kN), measured after ~150 N of initial settling. Total deflection at 334 N was 10 mm against 2 mm predicted, about 5×.</span></div>
       <div class="callouts">
         <div><h3>1 · Load path</h3><p>As the part deflected, less of the applied force was transmitted, unlike the ideal fixed loading in FEA.</p></div>
         <div><h3>2 · Mesh quality</h3><p>Checks were local to the keyways; global quality checks would have caught skewed elements.</p></div>
@@ -591,7 +609,7 @@ main,header,footer{position:relative;z-index:2}
 
   <!-- SHEET 4 · HYDROPONICS -->
   <section class="sheet" id="hydroponics" aria-labelledby="h-hydro" style="scroll-margin-top:90px">
-    <div class="sheetno">SHEET 4 OF 5</div>
+    <div class="sheetno">SHEET 4 OF 6</div>
     <div class="zx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
     <div class="zy" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
     <div class="p-top">
@@ -602,7 +620,7 @@ main,header,footer{position:relative;z-index:2}
       <div class="p-num" aria-hidden="true">03</div>
     </div>
     <div class="meta">
-      <div><span class="label">My role</span>Concept and part selection, prototype build, DFMA part reduction</div>
+      <div><span class="label">My role</span>Concepts and part selection; prototype build; DFMA redesign</div>
       <div><span class="label">Module</span>EN3906 Product Design</div>
       <div><span class="label">Tools</span>SolidWorks, Boothroyd Dewhurst DFA &amp; DFM</div>
       <div><span class="label">Volume</span>10 000 units (costing case)</div>
@@ -615,7 +633,8 @@ main,header,footer{position:relative;z-index:2}
       </figure>
       <div style="gap:16px">
         <p>A countertop system for growing herbs and leafy greens all year without soil or sunlight, for people in flats with no outdoor space. Modules stack to about 3 m on the same 250 × 250 mm footprint.</p>
-        <p><b>My contribution.</b> I helped shape the design, from the early ideas and concepts to the choice of parts, and helped build the prototype. I also assisted with the DFMA analysis that reduced the part count.</p>
+        <p><b>My contribution.</b> I developed concepts and chose the parts, including the gravity-assisted recirculation layout that needs only one pump, and built the prototype. I worked on the DFMA redesign that cut the part count from 29 to 13, designing for tool-free assembly in ten steps.</p>
+        <p style="color:var(--line-dim);font-size:14px">Team credit: the detailed CAD, DFA scoring and DFM costing study were shared across the team of seven.</p>
         <div class="tablebox" style="margin-top:0">
           <table>
             <tbody>
@@ -670,9 +689,52 @@ main,header,footer{position:relative;z-index:2}
     </div>
   </section>
 
-  <!-- SHEET 5 · ABOUT -->
+  <!-- SHEET 5 · UGANDA -->
+  <section class="sheet" id="uganda" aria-labelledby="h-uganda" style="scroll-margin-top:90px">
+    <div class="sheetno">SHEET 5 OF 6</div>
+    <div class="zx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div class="zy" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+    <div class="p-top">
+      <div>
+        <div class="dim wait"><span>PROJECT 04</span><i></i><span>MULTIDISCIPLINARY · TEAM OF 7</span></div>
+        <h2 id="h-uganda">Community IT centre, Uganda: an integrated building design</h2>
+      </div>
+      <div class="p-num" aria-hidden="true">04</div>
+    </div>
+    <div class="meta">
+      <div><span class="label">My role</span>Led ventilation and cooling system design</div>
+      <div><span class="label">Team</span>2 mechanical, 2 electrical, 2 civil, 1 architectural</div>
+      <div><span class="label">Also worked on</span>Renewable power generation</div>
+      <div><span class="label">Output</span>One fully integrated design proposal</div>
+    </div>
+
+    <div style="margin-top:26px">
+      <span class="label">Team by discipline</span>
+      <div class="team" role="img" aria-label="Seven-person team: two mechanical engineers including Kishan, who led ventilation and cooling, two electrical, two civil and one architectural">
+        <div class="me">Mech<br>(me)</div><div class="m">Mech</div><div>Elec</div><div>Elec</div><div>Civil</div><div>Civil</div><div>Arch</div>
+      </div>
+      <div class="legend"><span class="lme">My role: ventilation and cooling lead</span><span class="lm">Mechanical</span><span>Other disciplines</span></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>The project</h3>
+        <p>A seven-person team from four engineering and design disciplines produced a single, fully integrated design proposal for a community IT centre in Uganda. Each discipline owned part of the building, and the proposal had to work as one design and be delivered to a fixed deadline.</p>
+      </div>
+      <div>
+        <h3>My contribution</h3>
+        <ul class="clean">
+          <li>Led the ventilation and cooling system design for the centre.</li>
+          <li>Collaborated across the team on renewable power generation solutions.</li>
+          <li>Influenced outcomes through collaboration across disciplines and cultures, delivering the proposal to deadline under real project constraints.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 6 · ABOUT -->
   <section class="sheet" id="about" aria-labelledby="h-about" style="scroll-margin-top:90px">
-    <div class="sheetno">SHEET 5 OF 5</div>
+    <div class="sheetno">SHEET 6 OF 6</div>
     <div class="zx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
     <div class="dim wait"><span>GENERAL NOTES</span><i></i><span>SKILLS · EXPERIENCE</span></div>
     <h2 id="h-about">Skills and experience</h2>
@@ -682,9 +744,43 @@ main,header,footer{position:relative;z-index:2}
       <div><h3>Test &amp; data</h3>MATLAB acquisition, filtering and GUIs; sensor calibration; load–deflection testing; Excel engineering models.</div>
       <div><h3>Prototyping</h3>FDM (PLA) and SLS (PA2200) parts, soldering and wiring, micro:bit electronics, test rig set-up.</div>
     </div>
-    <div class="xp">
-      <div><span class="label">2021 – present</span><h3>Engineering Assistant</h3><span>SRK Heat and Plumbing Services</span></div>
-      <div><span class="label">2026</span><h3>AI-Enabled Site Reliability Engineering</h3><span>mthree training programme</span></div>
+    <div class="roles">
+      <article class="role">
+        <div class="when">Mar 2021 – Present</div>
+        <div class="what">
+          <h3>Engineering Assistant</h3>
+          <div class="org">SRK Heat and Plumbing Services</div>
+          <ul class="clean">
+            <li>Reduced admin time by around 40% by building an automated Excel based system for invoicing and Gas Safety Certificate record management, a self driven continuous improvement initiative delivered alongside day to day work.</li>
+            <li>Gained practical, hands on knowledge of mechanical systems and pipework sizing supporting installations alongside a Gas Safe registered engineer.</li>
+            <li>Coordinated scheduling and equipment inventory across multiple concurrent jobs, strengthening organisation and delivery under pressure.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when">Jul – Sep 2025</div>
+        <div class="what">
+          <h3>Project Manager</h3>
+          <div class="org">House Renovator</div>
+          <ul class="clean">
+            <li>Delivered 3 client renovation projects on time and within budget, managing procurement, subcontractors and quality control end to end.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when">2026</div>
+        <div class="what">
+          <h3>AI-Enabled Site Reliability Engineering Programme</h3>
+          <div class="org">mthree · training</div>
+          <ul class="clean">
+            <li>Python, Linux, SQL and Git.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when">Memberships</div>
+        <div class="what"><div class="org" style="margin:0">IMechE Cardiff Chapter · Cardiff Formula Racing</div></div>
+      </article>
     </div>
   </section>
 
@@ -698,9 +794,9 @@ main,header,footer{position:relative;z-index:2}
     <div><span class="label">Location</span>London, UK</div>
     <div><span class="label">Title</span>Engineering portfolio</div>
     <div><span class="label">Dwg no.</span><span class="mono">KR-2026-001</span></div>
-    <div><span class="label">Rev</span><span class="mono">A · Nov 2026</span></div>
-    <div class="wide" style="border-bottom:0"><span class="label">Notes</span>All projects completed at Cardiff University, School of Engineering. Full reports, drawings and CV available on request.</div>
-    <div style="border-bottom:0;border-right:0"><span class="label">Sheet</span><span class="mono">5 OF 5</span></div>
+    <div><span class="label">Rev</span><span class="mono">B · Dec 2026</span></div>
+    <div class="wide" style="border-bottom:0"><span class="label">Downloads</span><span><a href="Kishan_Rajoria_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> · <a href="Gearbox_A2_Drawing.pdf" target="_blank" rel="noopener">Gearbox A2 drawing (PDF)</a> · Full project reports on request</span></div>
+    <div style="border-bottom:0;border-right:0"><span class="label">Sheets</span><span class="mono">6 in set</span></div>
   </div>
 </footer>
 
@@ -763,7 +859,7 @@ main,header,footer{position:relative;z-index:2}
         if(e.isIntersecting && map[e.target.id]){ links.forEach(function(a){a.classList.remove('on');}); map[e.target.id].classList.add('on'); }
       });
     },{rootMargin:'-45% 0px -50% 0px'});
-    ['smart-glove','gearbox','hydroponics','about','contact'].forEach(function(id){var s=document.getElementById(id); if(s) so.observe(s);});
+    ['smart-glove','gearbox','hydroponics','uganda','about','contact'].forEach(function(id){var s=document.getElementById(id); if(s) so.observe(s);});
   }
 
 })();
